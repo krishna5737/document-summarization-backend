@@ -1,4 +1,5 @@
 const pdfParse = require('pdf-parse');
+const { extractTextFromImage } = require('./ocrService');
 
 /**
  * Extract text from a PDF buffer
@@ -30,9 +31,10 @@ async function extractText(buffer, mimetype) {
     if (mimetype === 'application/pdf') {
       return await extractTextFromPDF(buffer);
     } else if (mimetype === 'image/jpeg' || mimetype === 'image/png') {
-      // For now, we'll return a placeholder for images
+      // Use OCR to extract text from images
+      const extractedText = await extractTextFromImage(buffer, mimetype);
       return {
-        text: 'Image text extraction not yet implemented. This feature will be added soon.',
+        text: extractedText,
         mimetype: mimetype
       };
     } else {
